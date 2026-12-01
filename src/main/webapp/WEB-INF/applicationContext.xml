@@ -26,15 +26,15 @@
     <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"
           destroy-method="close">
         <property name="driverClass" value="org.postgresql.Driver"/>
-        <property name="jdbcUrl" value="jdbc:postgresql://localhost:5432/my_db"/>
+        <property name="jdbcUrl" value="jdbc:postgresql://localhost:5432/springMvc"/>
         <property name="user" value="postgres"/>
-        <property name="password" value=""/>
+        <property name="password" value="postgres"/>
     </bean>
 
     <bean id="sessionFactory"
           class="org.springframework.orm.jpa.hibernate.LocalSessionFactoryBean">
         <property name="dataSource" ref="dataSource"/>
-        <property name="packageToScam" value="com.maxim.spring.mvc_hibernate_aop.entity"/>
+        <property name="packagesToScan" value="com.maxim.spring.mvc_hibernate_aop.entity"/>
 
         <property name="hibernateProperties">
             <props>
