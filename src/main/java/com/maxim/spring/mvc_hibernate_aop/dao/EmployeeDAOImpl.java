@@ -23,4 +23,29 @@ public class EmployeeDAOImpl implements EmployeeDAO {
         List<Employee> emps = query.getResultList();
         return emps;
     }
+
+    @Override
+    public void saveEmployee(Employee emp) {
+        Session session = sessionFactory.getCurrentSession();
+        System.out.println(emp.getId());
+        if(emp.getId() == 0) {
+            session.persist(emp);
+        }else {
+            session.merge(emp);
+        }
+    }
+
+    @Override
+    public Employee getEmployee(int id) {
+        Session session = sessionFactory.getCurrentSession();
+        Employee emp = session.find(Employee.class, id);
+        return emp;
+    }
+
+    @Override
+    public void deleteEmployee(int id) {
+        Session session = sessionFactory.getCurrentSession();
+        Employee emp = session.find(Employee.class, id);
+        session.remove(emp);
+    }
 }

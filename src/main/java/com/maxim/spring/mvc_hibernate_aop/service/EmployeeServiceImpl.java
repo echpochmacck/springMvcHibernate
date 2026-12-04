@@ -18,4 +18,22 @@ public class EmployeeServiceImpl implements EmployeeService{
     public List<Employee> getAllEmployees() {
         return employeeDAO.getAllEmployees();
     }
+
+    @Override
+    @Transactional
+    public void saveEmployee(Employee emp) {
+        employeeDAO.saveEmployee(emp);
+    }
+
+    @Override
+    @Transactional
+    public Employee getEmployee(int id) {
+       return employeeDAO.getEmployee(id);
+    }
+
+    @Override
+    @Transactional
+    public void deleteEmployee(int id) {
+        employeeDAO.deleteEmployee(id);
+    }
 }
